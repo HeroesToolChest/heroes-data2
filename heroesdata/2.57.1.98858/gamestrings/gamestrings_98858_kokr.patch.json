@@ -1,0 +1,22 @@
+[
+  {
+    "op": "replace",
+    "path": "/meta/heroesVersion",
+    "value": "2.57.1.98858"
+  },
+  {
+    "op": "add",
+    "path": "/meta/dataTypes",
+    "value": []
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/cooldownText/MedivhForceOfWill|MedivhForceOfWill|W",
+    "value": "재사용 대기시간: 7.5초"
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/fullText/MedivhArcaneRift|MedivhArcaneRift|Q",
+    "value": "비전 균열을 내보내 경로 상의 적들에게 <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">200</c><c val=\"a7a7a7\" hlt-name=\"#ColorGray\">~~0.04~~</c>의 피해를 줍니다. 적 영웅에게 적중하면 비전 균열의 재사용 대기시간이 <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">5</c>초 감소하고 <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">50</c>의 마나를 돌려받습니다.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">퀘스트:</c> 죽지 않고 적 영웅에게 비전 균열을 <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">40</c>회 적중시켜야 합니다.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">보상:</c> 비전 균열의 공격력이 영구히 <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">75</c> 증가하고, 적 영웅에게 적중했을 때 재사용 대기시간이 추가로 <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">1</c>초 감소합니다."
+  }
+]

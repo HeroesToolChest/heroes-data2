@@ -1,0 +1,32 @@
+[
+  {
+    "op": "replace",
+    "path": "/meta/heroesVersion",
+    "value": "2.57.1.98858"
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/cooldownText/MedivhForceOfWill|MedivhForceOfWill|W",
+    "value": "Cooldown: 7.5 seconds"
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/fullText/MedivhArcaneRift|MedivhArcaneRift|Q",
+    "value": "Launch a rift that deals <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">200</c><c val=\"a7a7a7\" hlt-name=\"#ColorGray\">~~0.04~~</c> damage to enemies in its path. If an enemy Hero is hit, reduce its cooldown by <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">5</c> seconds and refund <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">50</c> Mana.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">Quest:</c> Hit <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">40</c> enemy Heroes with Arcane Rift without dying.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">Reward:</c> Permanently increase the damage dealt by <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">75</c> and cooldown reduction for hitting a Hero by <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">1</c> second."
+  },
+  {
+    "op": "replace",
+    "path": "/items/talent/fullText/GazloweXplodiumChargeBombToss|GazloweXplodiumChargeBombToss|E|Level20",
+    "value": "Xplodium Charge cooldown is reduced by <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">2</c> seconds and launches <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">2</c> more bombs when it detonates."
+  },
+  {
+    "op": "replace",
+    "path": "/items/talent/fullText/StukovFetidTouch|StukovFetidTouchTalent|W|Level1",
+    "value": "Basic Attacks become ranged and Slow enemies by <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">20%</c> for <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">1.5</c> seconds, but deal <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">35%</c> less damage. This effect can be toggled.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">Quest:</c> Hit Heroes with Weighted Pustule.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">Reward:</c> After hitting <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">15</c> Heroes, reduce the cooldown of Weighted Pustule by <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">6</c> seconds and remove its Mana cost."
+  },
+  {
+    "op": "replace",
+    "path": "/items/talent/fullText/XalatathFrozenMark|XalatathFrozenMark|Q|Level4",
+    "value": "<c val=\"00ff90\" hlt-name=\"#TooltipGreen\">+2s</c> Shadow Mark Duration<n/><n/>Heroes afflicted by Shadow Mark have their Movement Speed reduced by <s val=\"bfd4fd\" hlt-name=\"StandardTooltipDetails\">25%</s> for <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">4</c> seconds."
+  }
+]

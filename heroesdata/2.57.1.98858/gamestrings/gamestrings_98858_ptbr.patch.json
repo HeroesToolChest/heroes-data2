@@ -1,0 +1,22 @@
+[
+  {
+    "op": "replace",
+    "path": "/meta/heroesVersion",
+    "value": "2.57.1.98858"
+  },
+  {
+    "op": "add",
+    "path": "/meta/dataTypes",
+    "value": []
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/cooldownText/MedivhForceOfWill|MedivhForceOfWill|W",
+    "value": "Recarga: 7.5 segundos"
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/fullText/MedivhArcaneRift|MedivhArcaneRift|Q",
+    "value": "Lança uma fenda que causa <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">200</c><c val=\"a7a7a7\" hlt-name=\"#ColorGray\">~~0.04~~</c> de dano a inimigos no caminho. Se um Herói inimigo for atingido, sua recarga será reduzida em <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">5</c> s e restaurará <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">50</c> de Mana.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">Missão:</c> Atingir <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">40</c> Heróis inimigos com Fenda Arcana sem morrer.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">Recompensa:</c> Aumenta permanentemente o dano causado em <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">75</c> e a redução de recarga ao atingir um Herói em <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">1</c> s."
+  }
+]
