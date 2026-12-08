@@ -1,0 +1,22 @@
+[
+  {
+    "op": "replace",
+    "path": "/meta/heroesVersion",
+    "value": "2.57.1.98858"
+  },
+  {
+    "op": "add",
+    "path": "/meta/dataTypes",
+    "value": []
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/cooldownText/MedivhForceOfWill|MedivhForceOfWill|W",
+    "value": "Tiempo de reutilización: 7.5 s"
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/fullText/MedivhArcaneRift|MedivhArcaneRift|Q",
+    "value": "Abres una falla que inflige <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">200</c><c val=\"a7a7a7\" hlt-name=\"#ColorGray\">~~0.04~~</c> de daño a los enemigos en su trayectoria. Si golpea a un héroe enemigo, su tiempo de reutilización se reduce <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">5</c> s y te devuelve <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">50</c> de maná.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">Misión:</c> Golpea a <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">40</c> héroes enemigos con Falla arcana sin morir.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">Recompensa:</c> Aumenta <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">75</c> el daño que inflige de forma permanente y reduce <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">1</c> s el tiempo de reutilización al golpear a un héroe enemigo."
+  }
+]

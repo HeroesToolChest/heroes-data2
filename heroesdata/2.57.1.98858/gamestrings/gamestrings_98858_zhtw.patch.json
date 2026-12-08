@@ -1,0 +1,22 @@
+[
+  {
+    "op": "replace",
+    "path": "/meta/heroesVersion",
+    "value": "2.57.1.98858"
+  },
+  {
+    "op": "add",
+    "path": "/meta/dataTypes",
+    "value": []
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/cooldownText/MedivhForceOfWill|MedivhForceOfWill|W",
+    "value": "冷卻時間：7.5秒"
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/fullText/MedivhArcaneRift|MedivhArcaneRift|Q",
+    "value": "發射一道秘法脈衝，對路徑上的所有敵人造成<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">200</c><c val=\"a7a7a7\" hlt-name=\"#ColorGray\">~~0.04~~</c>點傷害。若命中敵方英雄，此技能的冷卻時間降低<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">5</c>秒，並且恢復<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">50</c>點法力值。<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">任務：</c>以秘法脈衝擊中<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">40</c>名敵方英雄，期間未死亡。<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">獎勵：</c>造成的傷害永久提高<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">75</c>點，擊中英雄降低的冷卻時間額外降低<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">1</c>秒。"
+  }
+]

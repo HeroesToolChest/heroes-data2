@@ -1,0 +1,22 @@
+[
+  {
+    "op": "replace",
+    "path": "/meta/heroesVersion",
+    "value": "2.57.1.98858"
+  },
+  {
+    "op": "add",
+    "path": "/meta/dataTypes",
+    "value": []
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/cooldownText/MedivhForceOfWill|MedivhForceOfWill|W",
+    "value": "Recupero: 7.5 s"
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/fullText/MedivhArcaneRift|MedivhArcaneRift|Q",
+    "value": "Apre una fenditura che infligge <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">200</c><c val=\"a7a7a7\" hlt-name=\"#ColorGray\">~~0.04~~</c> danni ai nemici sulla traiettoria. Se colpisce un eroe nemico, il tempo di recupero è ridotto di <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">5</c> s e Medivh ottiene un rimborso di <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">50</c> Mana.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">Missione:</c> Colpisci <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">40</c> eroi nemici con Fenditura Arcana senza morire.<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">Ricompensa:</c> Aumenta permanentemente i danni inflitti di <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">75</c> e la riduzione del tempo di recupero per aver colpito un eroe di <c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">1</c> s."
+  }
+]

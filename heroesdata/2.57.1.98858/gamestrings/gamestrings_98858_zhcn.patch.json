@@ -1,0 +1,22 @@
+[
+  {
+    "op": "replace",
+    "path": "/meta/heroesVersion",
+    "value": "2.57.1.98858"
+  },
+  {
+    "op": "add",
+    "path": "/meta/dataTypes",
+    "value": []
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/cooldownText/MedivhForceOfWill|MedivhForceOfWill|W",
+    "value": "冷却时间：7.5秒"
+  },
+  {
+    "op": "replace",
+    "path": "/items/ability/fullText/MedivhArcaneRift|MedivhArcaneRift|Q",
+    "value": "射出奥术裂隙，对沿途敌人造成<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">200</c><c val=\"a7a7a7\" hlt-name=\"#ColorGray\">~~0.04~~</c>点伤害。如果击中敌方英雄，那么冷却时间将缩短<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">5</c>秒，并返还<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">50</c>点法力值。<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">任务：</c>使用奥术裂隙击中<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">40</c>名敌方英雄并且不死。<n/><n/><img path=\"@UI/StormTalentInTextQuestIcon\" alignment=\"uppermiddle\" color=\"B48E4C\" width=\"20\" height=\"22\"/><c val=\"e4b800\" hlt-name=\"#TooltipQuest\">奖励：</c>造成的伤害永久提高<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">75</c>点，击中英雄缩短冷却时间<c val=\"bfd4fd\" hlt-name=\"#TooltipNumbers\">1</c>秒。"
+  }
+]
