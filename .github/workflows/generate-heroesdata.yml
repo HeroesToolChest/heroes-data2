@@ -54,6 +54,7 @@ jobs:
     name: Run HeroesDataParser
     runs-on: ubuntu-latest
     outputs:
+      cache-id: ${{ github.run_id }}-${{ github.run_attempt }} # the other jobs can be re-run in a later attempt, so they need the one that saved the caches
       latest: ${{ steps.read-version.outputs.latest }}
       hd_changes: ${{ steps.hd-check-changes.outputs.hd_changes }}
       hi_changes: ${{ steps.hi-check-changes.outputs.hi_changes }}
@@ -79,7 +80,8 @@ jobs:
           repository: HeroesToolChest/HeroesDataParser
           ref: ${{ inputs.tag != '' && inputs.tag || inputs.branch }}
           sparse-checkout: |
-            scripts
+            /scripts/
+            /HeroesDataParser/HeroesDataParser.csproj
           sparse-checkout-cone-mode: false
           path: ${{ env.HDP_PATH }}
 
@@ -106,7 +108,18 @@ jobs:
 
       - name: Install HDP global tool
         if: ${{ inputs.use-tool }}
-        run: dotnet tool install --global HeroesDataParser
+        run: |
+          # the version of the checked out scripts, so that both are always from the same version
+          VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "${{ env.HDP_PATH }}/HeroesDataParser/HeroesDataParser.csproj")
+          echo "HDP version: $VERSION"
+          if [ -z "$VERSION" ]; then
+            echo "::error::Could not get the version from HeroesDataParser.csproj"
+            exit 1
+          fi
+          if ! dotnet tool install --global HeroesDataParser --version "$VERSION"; then
+            echo "::error::Could not install the HDP global tool $VERSION. If that version is not published, set a tag of a published version or turn off use-tool."
+            exit 1
+          fi
         
       - name: Build HDP
         if: ${{ !inputs.use-tool}}
@@ -148,7 +161,7 @@ jobs:
           path: |
             ${{ github.workspace }}/${{ env.OUTPUT_PATH}}/heroes_${{ steps.read-version.outputs.latest }}/data
             ${{ github.workspace }}/${{ env.OUTPUT_PATH}}/heroes_${{ steps.read-version.outputs.latest }}/gamestrings
-          key: heroesdata-${{ steps.read-version.outputs.latest }}-${{ github.run_attempt}}
+          key: heroesdata-${{ steps.read-version.outputs.latest }}-${{ github.run_id }}-${{ github.run_attempt }}
           
       - name: Check for file changes in heroes-images
         id: hi-check-changes
@@ -175,7 +188,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: ${{ github.workspace }}/${{ env.HI_STAGING_PATH }}
-          key: heroesimages-${{ steps.read-version.outputs.latest }}-${{ github.run_attempt}}
+          key: heroesimages-${{ steps.read-version.outputs.latest }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Create pull request for heroes-data2 changes
         if: ${{ inputs.create-data-pr && steps.hd-check-changes.outputs.hd_changes == 'true' }}
@@ -213,7 +226,7 @@ jobs:
           path: |
             ${{ github.workspace }}/${{ env.OUTPUT_PATH}}/heroes_${{ env.LATEST_VERSION }}/data
             ${{ github.workspace }}/${{ env.OUTPUT_PATH}}/heroes_${{ env.LATEST_VERSION }}/gamestrings
-          key: heroesdata-${{ needs.run-hdp-auto.outputs.latest }}-${{ github.run_attempt}}
+          key: heroesdata-${{ needs.run-hdp-auto.outputs.latest }}-${{ needs.run-hdp-auto.outputs.cache-id }}
           fail-on-cache-miss: true
 
       - name: Archive version (zip)
@@ -225,8 +238,7 @@ jobs:
       - name: Archive version (tar.gz)
         run: |
           tar -czf "heroes-data-${{ env.LATEST_VERSION }}.tar.gz" \
-            "${{ github.workspace }}/${{ env.OUTPUT_PATH}}/heroes_${{ env.LATEST_VERSION }}/data" \
-            "${{ github.workspace }}/${{ env.OUTPUT_PATH}}/heroes_${{ env.LATEST_VERSION }}/gamestrings"
+            -C "${{ github.workspace }}/${{ env.OUTPUT_PATH}}/heroes_${{ env.LATEST_VERSION }}" data gamestrings
 
       - name: Archive version without maps (zip)
         run: |
@@ -239,8 +251,7 @@ jobs:
         run: |
           tar -czf "heroes-data-no-maps-${{ env.LATEST_VERSION }}.tar.gz" \
             --exclude='*/maps' \
-            "${{ github.workspace }}/${{ env.OUTPUT_PATH}}/heroes_${{ env.LATEST_VERSION }}/data" \
-            "${{ github.workspace }}/${{ env.OUTPUT_PATH}}/heroes_${{ env.LATEST_VERSION }}/gamestrings"
+            -C "${{ github.workspace }}/${{ env.OUTPUT_PATH}}/heroes_${{ env.LATEST_VERSION }}" data gamestrings
 
       - name: Upload version artifact (zip)
         uses: actions/upload-artifact@v7
@@ -248,6 +259,7 @@ jobs:
           name: heroes-data-${{ env.LATEST_VERSION }} (zip)
           path: heroes-data-${{ env.LATEST_VERSION }}.zip
           if-no-files-found: error
+          overwrite: true
 
       - name: Upload version artifact (tar.gz)
         uses: actions/upload-artifact@v7
@@ -255,6 +267,7 @@ jobs:
           name: heroes-data-${{ env.LATEST_VERSION }} (tar)
           path: heroes-data-${{ env.LATEST_VERSION }}.tar.gz
           if-no-files-found: error
+          overwrite: true
 
       - name: Upload version artifact without maps (zip)
         uses: actions/upload-artifact@v7
@@ -262,6 +275,7 @@ jobs:
           name: heroes-data-no-maps-${{ env.LATEST_VERSION }} (zip)
           path: heroes-data-no-maps-${{ env.LATEST_VERSION }}.zip
           if-no-files-found: error
+          overwrite: true
 
       - name: Upload version artifact without maps (tar.gz)
         uses: actions/upload-artifact@v7
@@ -269,6 +283,7 @@ jobs:
           name: heroes-data-no-maps-${{ env.LATEST_VERSION }} (tar)
           path: heroes-data-no-maps-${{ env.LATEST_VERSION }}.tar.gz
           if-no-files-found: error
+          overwrite: true
 
   package-latest-heroesimages:
     name: Package latest heroesimages
@@ -282,7 +297,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: ${{ github.workspace }}/${{ env.HI_STAGING_PATH }}
-          key: heroesimages-${{ needs.run-hdp-auto.outputs.latest }}-${{ github.run_attempt}}
+          key: heroesimages-${{ needs.run-hdp-auto.outputs.latest }}-${{ needs.run-hdp-auto.outputs.cache-id }}
           fail-on-cache-miss: true
 
       - name: Archive version (zip)
@@ -301,6 +316,7 @@ jobs:
           name: heroes-images-${{ env.LATEST_VERSION }} (zip)
           path: heroes-images-${{ env.LATEST_VERSION }}.zip
           if-no-files-found: error
+          overwrite: true
 
       - name: Upload version artifact (tar.gz)
         uses: actions/upload-artifact@v7
@@ -308,3 +324,4 @@ jobs:
           name: heroes-images-${{ env.LATEST_VERSION }} (tar)
           path: heroes-images-${{ env.LATEST_VERSION }}.tar.gz
           if-no-files-found: error
+          overwrite: true
