@@ -302,6 +302,7 @@ jobs:
         if: ${{ inputs.create-data-pr && steps.hd-check-changes.outputs.hd_changes == 'true' }}
         uses: peter-evans/create-pull-request@v8
         with:
+          token: ${{ secrets.HEROES_DATA_TOKEN }}
           path: ${{ env.HD_PATH }}
           title: 'Patch ${{ steps.read-version.outputs.latest }} (${{ inputs.hdp-file-type}})'
           body-path: ${{ runner.temp }}/hd_pr_body.md
