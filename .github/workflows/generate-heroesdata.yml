@@ -190,13 +190,121 @@ jobs:
           path: ${{ github.workspace }}/${{ env.HI_STAGING_PATH }}
           key: heroesimages-${{ steps.read-version.outputs.latest }}-${{ github.run_id }}-${{ github.run_attempt }}
 
+      - name: Create pull request body for heroes-data2 changes
+        if: ${{ inputs.create-data-pr && steps.hd-check-changes.outputs.hd_changes == 'true' }}
+        continue-on-error: true # a missing file list should not block the pull request
+        shell: python
+        env:
+          HEROESDATA_DIR: ${{ github.workspace }}/${{ env.HD_PATH }}/${{ env.HEROESDATA_PATH }}
+          LATEST_VERSION: ${{ steps.read-version.outputs.latest }}
+          BODY_FILE: ${{ runner.temp }}/hd_pr_body.md
+        run: |
+          import json, os, re
+          from pathlib import Path
+
+          root = Path(os.environ["HEROESDATA_DIR"])
+          version = os.environ["LATEST_VERSION"]
+          body_file = Path(os.environ["BODY_FILE"])
+
+          MAX_VALUE = 100 # characters shown of a value
+          MAX_CHANGES = 50 # changes shown per map file
+          MAX_BODY = 60000 # GitHub's limit is 65536 characters
+
+          body = [f"Automated heroesdata update for patch `{version}`."]
+          # written first so that the pull request still has a body if the file list fails
+          body_file.write_text(body[0] + "\n", encoding="utf-8")
+
+          def read_json(path):
+              return json.loads(path.read_text(encoding="utf-8-sig"))
+
+          def changes(path):
+              """The patch operations of a file, without the ones for the meta properties."""
+              return [op for op in read_json(path) if not (op["path"] + "/").startswith("/meta/")]
+
+          def patch_files(version, pattern):
+              """The matching files of a version, keyed by the path without the build number."""
+              files = sorted((root / version).glob(pattern))
+              return {re.sub(r"_\d+(?=[_.])", "", f.relative_to(root / version).as_posix()): f for f in files}
+
+          def add_section(title, lines):
+              body.extend(["", f"### {title} ({len(lines)})", ""])
+              body.extend(lines or ["No changes."])
+
+          def name(path):
+              return path.relative_to(root).as_posix()
+
+          def by_path(path):
+              """The changes of a file, keyed by the property path (a path can have more than one operation)."""
+              result = {}
+              for op in changes(path) if path else []:
+                  result.setdefault(op["path"], []).append((op["op"], json.dumps(op["value"], ensure_ascii=False) if "value" in op else ""))
+              return result
+
+          def code(text):
+              return f"`` {text} ``" if "`" in text else f"`{text}`"
+
+          def describe(ops, start=0):
+              words = {"add": "added", "replace": "replaced with", "remove": "removed"}
+              parts = []
+              for op, value in ops:
+                  text = ("…" if start else "") + value[start:start + MAX_VALUE] + ("…" if len(value) > start + MAX_VALUE else "")
+                  parts.append(words.get(op, op) + (f" {code(text)}" if value else ""))
+              return ", ".join(parts)
+
+          def describe_change(old, new):
+              if old is None:
+                  return describe(new)
+              if new is None:
+                  return f"now the same as the base file (was {describe(old)})"
+              # long values can differ after the part that is shown, so start close to the first difference
+              same = len(os.path.commonprefix([value for _, value in old + new]))
+              start = same - 30 if same > MAX_VALUE // 2 else 0
+              return f"{describe(old, start)} → {describe(new, start)}"
+
+          hdp = read_json(root / version / ".hdp.json")
+
+          # only for the patch type, the full type has nothing to compare
+          if hdp["json"] == "patch" and hdp["extracted"]:
+              # base files are patches of the previous version, so any operation is a change
+              base = patch_files(version, "*/*.patch.json")
+              add_section("Changed base files", [f"- `{name(f)}`" for f in base.values() if changes(f)])
+
+              # map files are patches of the base files of the same version, so compare them to the previous version's map files
+              current = patch_files(version, "*/maps/*/*.patch.json")
+              previous = patch_files(hdp["depends-on"], "*/maps/*/*.patch.json")
+              files = []
+              for key in sorted(current.keys() | previous.keys()):
+                  new, old = by_path(current.get(key)), by_path(previous.get(key))
+                  changed = [f"- {code(p)}: {describe_change(old.get(p), new.get(p))}" for p in {**new, **old} if new.get(p) != old.get(p)]
+                  note = "new, " if key not in previous else "removed, " if key not in current else ""
+                  if changed or note:
+                      note += f"{len(changed)} change{'' if len(changed) == 1 else 's'}"
+                      files.append((name(current.get(key) or previous[key]), note, changed))
+
+              # every file is always listed, its changes are only added while there is room for them
+              lines = [f"- `{file}` ({note})" for file, note, _ in files]
+              room = MAX_BODY - len("\n".join(body + lines))
+              for i, (file, note, changed) in enumerate(files):
+                  shown = changed[:MAX_CHANGES]
+                  if len(changed) > len(shown):
+                      shown.append(f"- …and {len(changed) - len(shown)} more")
+                  details = "\n".join([f"<details><summary><code>{file}</code> ({note})</summary>", "", *shown, "", "</details>", ""])
+                  if shown and len(details) <= room:
+                      lines[i] = details
+                      room -= len(details)
+              add_section("Changed map files", lines)
+
+              body_file.write_text("\n".join(body) + "\n", encoding="utf-8")
+
+          print(body_file.read_text(encoding="utf-8"))
+
       - name: Create pull request for heroes-data2 changes
         if: ${{ inputs.create-data-pr && steps.hd-check-changes.outputs.hd_changes == 'true' }}
         uses: peter-evans/create-pull-request@v8
         with:
           path: ${{ env.HD_PATH }}
           title: 'Patch ${{ steps.read-version.outputs.latest }} (${{ inputs.hdp-file-type}})'
-          body: 'Automated heroesdata update for patch `${{ steps.read-version.outputs.latest }}`.'
+          body-path: ${{ runner.temp }}/hd_pr_body.md
           branch: patch/${{ steps.read-version.outputs.latest }}/${{ github.run_attempt}}
           commit-message: 'Added ${{ steps.read-version.outputs.latest }} (${{ inputs.hdp-file-type}})'
 
