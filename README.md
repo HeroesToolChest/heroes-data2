@@ -5,14 +5,44 @@ This repository contains the Heroes of the Storm data files that are extracted w
 
 For versions before `2.55.16.97039`, see the archived repository [heroes-data](https://github.com/HeroesToolChest/heroes-data).
 
+## Directory Layout
+```
+heroesdata/
+├── .version.json            # list of all the versions
+└── <version>/               # e.g. 2.55.16.97039
+    ├── .hdp.json            # details and file list of this version
+    ├── data/                # base data files
+    │   └── maps/
+    │       └── <map>/       # battleground patch files, e.g. alterac_pass
+    └── gamestrings/         # base gamestrings files
+        └── maps/
+            └── <map>/       # battleground patch files
+schema/
+└── <hdp version>/           # JSON schema files
+```
+
+A version directory ending in `_ptr` is from the Public Test Realm (PTR); all others are from the live game.
+
 ## Versions
-In the `data` and `gamestrings` directories, the top-level JSON files, referred to as the base JSON files, will be in "full" or "patch" form. The "patch" form is a JSON patch created from the previous version of the file as noted in the `.hdp.json` file's `depends-on` property. The "full" form can be created with the [json-patch apply](https://github.com/HeroesToolChest/HeroesDataParser#json-patch-apply) command.
+### Base JSON files
+In a version's `data` and `gamestrings` directories, the top-level JSON files, referred to as the base JSON files, will be in "full" or "patch" form. The "patch" form is a JSON patch created from the previous version of the file as noted in the `.hdp.json` file's `depends-on` property. The "full" form can be created with the [json-patch apply](https://github.com/HeroesToolChest/HeroesDataParser#json-patch-apply) command.
 
-There can be multiple "patch" versions in a row. Creating the "full" JSON file requires that the [json-patch apply](https://github.com/HeroesToolChest/HeroesDataParser#json-patch-apply) command be run multiple times, starting from the `root-version`. A version with `extracted` set to `false` contains no data or gamestrings files and should be skipped when rebuilding.
+> [!NOTE]
+> A version is always in "full" form if it was extracted with a new major version of HDP or if it has a new base data or gamestrings file that the previous version does not have. Beyond that, how often a version is stored in "full" form is at the maintainer's discretion. If a version was skipped (`extracted` is `false`), the next version *might* be in "full" form; otherwise, expect a "full" version roughly every 10 "patch" versions.
 
+### Rebuilding full JSON files
+There can be multiple "patch" versions in a row. Creating the "full" JSON file requires that the [json-patch apply](https://github.com/HeroesToolChest/HeroesDataParser#json-patch-apply) command be run multiple times, starting from the `root-version`. A version with `extracted` set to `false` contains no data or gamestrings files and should be skipped when rebuilding. PTR versions should not be skipped, since a live version can be a patch of a PTR version.
+
+For example, to create the "full" `herodata` file of `2.55.17.97449_ptr`, start with the "full" file of its `root-version` (`2.55.16.97039`) and apply the patch file of each version in order. The file created by each command is the input of the next one:
+```
+dotnet heroes-data-parser json-patch apply "heroesdata/2.55.16.97039/data/herodata_97039.json" "heroesdata/2.55.17.97407_ptr/data/herodata_97407.patch.json" -o "output"
+dotnet heroes-data-parser json-patch apply "output/herodata_97407.json" "heroesdata/2.55.17.97449_ptr/data/herodata_97449.patch.json" -o "output"
+```
+
+### Battleground JSON files
 The `data/maps` and `gamestrings/maps` directories contain a directory for each battleground, each with JSON files in the "patch" form. The JSON patch is created from the "full" base JSON files of the same version (not a previous version). These patch files represent the differences between that battleground and the base JSON files.
 
-A battleground directory only has patch files for the base JSON files that differ on that battleground. A missing patch file means there are no differences, and a battleground with no differences at all has no directory. The `gamestrings_mapdata_*.json` files never have battleground patch files.
+A battleground directory only has patch files for the base JSON files that differ on that battleground. A missing patch file means there are no differences, and a battleground with no differences at all has no directory. This applies to `data/maps` and `gamestrings/maps` separately, so a battleground can have a directory in one but not the other. The `gamestrings_mapdata_*.json` files never have battleground patch files.
 
 Each battleground directory is named with the battleground's `normalizedId` value from the `mapdata_*.json` data files.
 
@@ -43,9 +73,11 @@ In the version directories, a `.hdp.json` file contains the following:
   // The type of the base JSON files: "full" or "patch"
   "json": "patch",
   // If "json" is "patch", the prior version directory that the base JSON patch files depend on in order to be rebuilt into "full" JSON files
+  // If "json" is "full", this is an empty string
   "depends-on": "2.55.16.97039",
   // If "json" is "patch", the version directory containing the "full" JSON files used as the starting point for rebuilding the "full" JSON files
   // Will be an equal or lower version than "depends-on"
+  // If "json" is "full", this is an empty string
   "root-version": "2.55.16.97039",
   // If true, then this directory contains the data and gamestrings files
   "extracted": true,
@@ -82,9 +114,6 @@ In the version directories, a `.hdp.json` file contains the following:
 }
 ```
 
-> [!NOTE]
-> How often a version is stored in "full" form is at the maintainer's discretion. If a version was skipped (`extracted` is `false`), the next version *might* be in "full" form; otherwise, expect a "full" version roughly every 10 "patch" versions.
-
 ## Data Extraction
 The following options were used for extraction of data and images:
 ```
@@ -92,7 +121,7 @@ The following options were used for extraction of data and images:
 ```
 All data types across all locales are extracted, along with all images. Color variable names are resolved and preserved in gamestrings, and gamestrings are separated into their own JSON files.
 
-To add the gamestrings back to the data files, use the [localized-text import](https://github.com/HeroesToolChest/HeroesDataParser#localized-text-import) command.
+To add the gamestrings back to the data files, use the [localized-text import](https://github.com/HeroesToolChest/HeroesDataParser#localized-text-import) command. Both files must be in "full" form and from the same version. The `mapdata_*.json` file uses the `gamestrings_mapdata_*.json` files; all other base data files use the `gamestrings_*.json` files.
 
 To modify the format of the gamestrings, use the [gamestring-text format](https://github.com/HeroesToolChest/HeroesDataParser#gamestring-text-format) command.
 
