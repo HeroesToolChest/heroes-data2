@@ -125,6 +125,11 @@ To add the gamestrings back to the data files, use the [localized-text import](h
 
 To modify the format of the gamestrings, use the [gamestring-text format](https://github.com/HeroesToolChest/HeroesDataParser#gamestring-text-format) command.
 
+> [!IMPORTANT]
+> Versions after `2.57.1.98858` are extracted with HDP `6.0.0` or higher, and their gamestrings have [level expressions](https://github.com/HeroesToolChest/HeroesDataParser#level-expressions). A value that scales with the hero's level is written as `{{value:formula:precision}}` instead of just the value. For example, `200` is now `{{200:scaled(40,0.0400390625)*5:0}}`.
+>
+> To go back to just the values, use the [gamestring-text format](https://github.com/HeroesToolChest/HeroesDataParser#gamestring-text-format) command with the `--remove-level-expressions` option.
+
 ## JSON Schemas
 The `schema` directory contains the JSON schema files for the "full" data and gamestrings JSON files, grouped into directories named after an HDP version (e.g. `schema/5.0.0`).
 
