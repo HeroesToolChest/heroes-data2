@@ -23,6 +23,15 @@ schema/
 
 A version directory ending in `_ptr` is from the Public Test Realm (PTR); all others are from the live game.
 
+## Using the JSON Files
+The [HDP wiki](https://github.com/HeroesToolChest/HeroesDataParser/wiki) explains the properties of each JSON file and how to use the data. Good places to start:
+- [Data File Format](https://github.com/HeroesToolChest/HeroesDataParser/wiki/Data-File-Format) - the format of the data and gamestrings files
+- [Extracted Data](https://github.com/HeroesToolChest/HeroesDataParser/wiki#extracted-data) - a page for each data file, explaining its properties
+- [Parsing GameStrings](https://github.com/HeroesToolChest/HeroesDataParser/wiki/Parsing-GameStrings) - how to turn gamestrings into readable text
+- [Scaled Values at a Level](https://github.com/HeroesToolChest/HeroesDataParser/wiki/Scaled-Values-at-a-Level) - how to calculate a value, such as damage or life, at any hero level
+
+In this repository, the text properties, such as names and descriptions, are in the gamestrings files instead of the data files. For files in "patch" form, create the "full" file first; see [Rebuilding full JSON files](#rebuilding-full-json-files).
+
 ## Versions
 ### Base JSON files
 In a version's `data` and `gamestrings` directories, the top-level JSON files, referred to as the base JSON files, will be in "full" or "patch" form. The "patch" form is a JSON patch created from the previous version of the file as noted in the `.hdp.json` file's `depends-on` property. The "full" form can be created with the [json-patch apply](https://github.com/HeroesToolChest/HeroesDataParser#json-patch-apply) command.
